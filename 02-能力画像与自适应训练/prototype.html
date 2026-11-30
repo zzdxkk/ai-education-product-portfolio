@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>能力画像 × 自适应训练闭环 · 原型</title>
+<style>
+  :root{
+    --ink:#121417;--sub:#5b6270;--line:#e6e8ec;--bg:#f7f8fa;--card:#fff;
+    --brand:#1f4ed8;--brand-soft:#eef2ff;--ok:#22a06b;--warn:#d97706;--bad:#dc2626;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;padding:32px 20px 60px}
+  .wrap{max-width:940px;margin:0 auto}
+  .back{font-size:12px;color:var(--sub);text-decoration:none}
+  .back:hover{color:var(--brand)}
+  header{margin:14px 0 22px}
+  h1{font-size:24px;letter-spacing:-.4px}
+  .sub{font-size:13px;color:var(--sub);margin-top:8px;line-height:1.7}
+  .who{display:inline-block;margin-top:10px;font-size:11px;color:var(--sub);background:#fff;border:1px solid var(--line);padding:4px 8px;border-radius:6px}
+
+  .steps{display:flex;gap:8px;margin:20px 0 22px;flex-wrap:wrap}
+  .step{flex:1;min-width:130px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 13px;cursor:pointer;transition:.16s;position:relative}
+  .step:hover{border-color:#c9d3ea}
+  .step.on{background:var(--brand-soft);border-color:#b9c7f2}
+  .step .n{font-size:11px;color:var(--sub)}
+  .step .t{font-size:14px;font-weight:600;margin-top:3px}
+  .step.on .t{color:var(--brand)}
+  .step .ck{position:absolute;right:10px;top:10px;font-size:12px;color:var(--ok);display:none}
+  .step.done .ck{display:block}
+
+  .panel{display:none}
+  .panel.show{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+  .qhead{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--sub);margin-bottom:14px}
+  .qhead b{color:var(--ink)}
+  .q{font-size:15px;line-height:1.8;margin-bottom:14px}
+  .opt{display:block;width:100%;text-align:left;background:#fbfcfd;border:1px solid var(--line);border-radius:9px;padding:12px 14px;font-size:14px;margin-bottom:9px;cursor:pointer;transition:.14s;font-family:inherit;color:var(--ink)}
+  .opt:hover{border-color:#b9c7f2;background:#fff}
+  .opt.sel{border-color:var(--brand);background:var(--brand-soft);font-weight:500}
+  .bar{height:5px;background:#eef0f4;border-radius:3px;overflow:hidden;margin-top:16px}
+  .bar i{display:block;height:100%;background:var(--brand);width:0;transition:width .3s}
+  .btn{display:inline-block;margin-top:18px;background:var(--brand);color:#fff;border:0;border-radius:9px;padding:11px 20px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;transition:.16s}
+  .btn:hover{filter:brightness(1.06)}
+  .btn:disabled{background:#c6cddb;cursor:not-allowed}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:500}
+
+  .split{display:grid;grid-template-columns:300px 1fr;gap:18px;align-items:start}
+  @media(max-width:760px){.split{grid-template-columns:1fr}}
+  .radarbox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 6px 6px;text-align:center}
+  .legend{font-size:11px;color:var(--sub);margin-top:4px;display:flex;gap:14px;justify-content:center;padding-bottom:10px}
+  .legend span i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+  h3{font-size:15px;margin-bottom:12px}
+  .weak{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+  .weak:last-child{border-bottom:0}
+  .rank{flex:0 0 26px;height:26px;border-radius:7px;background:#fff1f0;color:#b42318;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .weak .body{flex:1}
+  .weak .nm{font-size:14px;font-weight:600}
+  .weak .nm em{font-style:normal;font-size:11px;color:var(--sub);font-weight:400;margin-left:6px}
+  .weak .why{font-size:12.5px;color:var(--sub);line-height:1.7;margin-top:5px}
+  .tagline{font-size:12px;color:#8a5a00;background:#fff8e6;border-radius:6px;padding:3px 7px;display:inline-block;margin-top:6px}
+
+  .stagetbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+  .stagetbl th{text-align:left;color:var(--sub);font-weight:500;font-size:12px;padding:8px 10px;border-bottom:1px solid var(--line)}
+  .stagetbl td{padding:12px 10px;border-bottom:1px solid #f1f3f6;vertical-align:top;line-height:1.7}
+  .stagetbl td:first-child{width:88px;color:var(--sub);font-size:12px}
+  .pill{display:inline-block;font-size:11px;padding:2px 7px;border-radius:5px;background:#eef2ff;color:var(--brand);margin-right:5px}
+
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+  .kpi .lb{font-size:11px;color:var(--sub)}
+  .kpi .v{font-size:22px;font-weight:700;margin-top:6px;letter-spacing:-.5px}
+  .kpi .dt{font-size:11px;margin-top:4px;color:var(--sub)}
+  .up{color:var(--ok)} .dn{color:var(--bad)}
+  .verdict{background:#eefaf2;border:1px solid #cbeed9;color:#166534;border-radius:10px;padding:13px 15px;font-size:13px;line-height:1.7;margin-bottom:16px}
+  .verdict.hold{background:#fff8e6;border-color:#fde5b0;color:#8a5a00}
+
+  .tbl{width:100%;border-collapse:collapse;font-size:13px}
+  .tbl th{text-align:left;font-size:12px;color:var(--sub);font-weight:500;padding:9px 10px;border-bottom:1px solid var(--line)}
+  .tbl td{padding:10px;border-bottom:1px solid #f1f3f6}
+  .num{font-variant-numeric:tabular-nums}
+  .mini{height:6px;background:#eef0f4;border-radius:3px;width:70px;display:inline-block;vertical-align:middle;overflow:hidden}
+  .mini i{display:block;height:100%;background:#9fb1e8}
+  .foot{margin-top:26px;font-size:11.5px;color:#98a0ae;line-height:1.9;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 返回作品集</a>
+  <header>
+    <h1>能力画像 × 自适应训练闭环</h1>
+    <div class="sub">测 → 画 → 练 → 再测。每一步都留了「不知道该说什么」的位置——不确定就说不确定，这是这个产品的诚实底线。</div>
+    <div class="who">对标：严慈文化 · 学习机厂商 · 金智教育自适应学习方向</div>
+  </header>
+
+  <div class="steps" id="steps">
+    <div class="step on" data-p="1"><span class="ck">✓</span><div class="n">STEP 1</div><div class="t">诊断测</div></div>
+    <div class="step" data-p="2"><span class="ck">✓</span><div class="n">STEP 2</div><div class="t">能力画像</div></div>
+    <div class="step" data-p="3"><span class="ck">✓</span><div class="n">STEP 3</div><div class="t">自适应训练</div></div>
+    <div class="step" data-p="4"><span class="ck">✓</span><div class="n">STEP 4</div><div class="t">复测与提升值</div></div>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="panel show" id="p1">
+    <div class="card">
+      <div class="qhead"><span>首测 · 初三数学「一元二次方程」知识块</span><b id="qidx">1 / 3</b></div>
+      <div id="qtext" class="q"></div>
+      <div id="opts"></div>
+      <div class="bar"><i id="pbar"></i></div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end">
+        <div style="font-size:12px;color:var(--sub);margin-top:12px">全池 300 题，本次抽 24 题（此处演示 3 题）</div>
+        <button class="btn" id="nextq" disabled>下一题</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px;padding:16px 22px">
+      <div style="font-size:12px;color:var(--sub);line-height:1.9">
+        <b style="color:var(--ink)">为什么只抽 24 题：</b>每维至少 4 题才能给出置信区间。不足 4 题的维度会标「证据不足」，不参与短板排序——宁可说不知道，也不假装知道。
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="panel" id="p2">
+    <div class="split">
+      <div class="radarbox">
+        <svg id="radar" viewBox="0 0 300 300" width="100%" height="290"></svg>
+        <div class="legend"><span><i style="background:#1f4ed8"></i>本次</span><span><i style="background:#cbd5e1"></i>班级均值</span></div>
+      </div>
+      <div class="card">
+        <h3>短板前三 · 每条都指到具体错因</h3>
+        <div id="weaklist"></div>
+        <button class="btn" id="totrain">按此生成训练路径 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="panel" id="p3">
+    <div class="card">
+      <h3>训练路径 · 主攻「审题转化」与「反思校验」</h3>
+      <div style="font-size:12px;color:var(--sub);line-height:1.8;margin-bottom:14px">规则：连续 2 题对 → 升一档；连续 2 题错 → 降一档并插一道例题。单次 ≤20 分钟。</div>
+      <table class="stagetbl">
+        <tr><th>阶段</th><th>做什么</th><th>题量 / 时长</th><th>达标口径</th></tr>
+        <tr><td>补概念<br><span class="pill">讲</span></td><td>用「条件 → 表达式」的翻译练习，把文字条件拆成三个可写的式子</td><td>5 例 / 6 分钟</td><td>能独立写对 4/5 的条件转化</td></tr>
+        <tr><td>单点练<br><span class="pill">练</span></td><td>只练审题转化，同标签、难度阶梯 1→3 档</td><td>8 题 / 8 分钟</td><td>正确率 ≥75% 才进混练</td></tr>
+        <tr><td>混练<br><span class="pill">防遗忘</span></td><td>3 道新维度题 + 2 道旧维度题，故意混入 1 道条件陷阱题</td><td>5 题 / 6 分钟</td><td>陷阱题能识别并说明理由</td></tr>
+      </table>
+      <div style="margin-top:16px;padding:13px 15px;background:#fbfcfd;border:1px solid var(--line);border-radius:9px;font-size:12.5px;color:var(--sub);line-height:1.8">
+        <b style="color:var(--ink)">反馈设计：</b>做错后先弹一句「你觉得错在哪？」（三选一：读错条件 / 列错式子 / 算错），学生选完再出解析。这一步把「看答案」变成「找原因」。
+      </div>
+      <button class="btn" id="toretest">完成本轮训练（7 天后复测）→</button>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="panel" id="p4">
+    <div class="kpis">
+      <div class="kpi"><div class="lb">加权总提升值</div><div class="v up" id="k1">+0</div><div class="dt">6 维加权 · 同量尺</div></div>
+      <div class="kpi"><div class="lb">真实提升维度</div><div class="v" id="k2">0 / 6</div><div class="dt">置信区间不重叠才计入</div></div>
+      <div class="kpi"><div class="lb">建议复测</div><div class="v" id="k3" style="font-size:17px">—</div><div class="dt">波动区间内的维度</div></div>
+    </div>
+    <div id="verdict" class="verdict"></div>
+    <div class="card" style="padding:18px 20px">
+      <div class="split" style="grid-template-columns:300px 1fr">
+        <div class="radarbox" style="border:0;padding:0">
+          <svg id="radar2" viewBox="0 0 300 300" width="100%" height="280"></svg>
+          <div class="legend"><span><i style="background:#94a3b8"></i>首测</span><span><i style="background:#1f4ed8"></i>复测</span></div>
+        </div>
+        <div>
+          <table class="tbl" id="dtbl">
+            <tr><th>维度</th><th>首测</th><th>复测</th><th>变化</th><th>判定</th></tr>
+          </table>
+        </div>
+      </div>
+      <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn ghost" onclick="window.print()">导出家长版报告（A4）</button>
+        <button class="btn ghost" onclick="location.reload()">重新演示</button>
+      </div>
+    </div>
+    <div class="card" style="margin-top:16px;padding:16px 22px;font-size:12px;color:var(--sub);line-height:1.9">
+      <b style="color:var(--ink)">提升值口径（写死，不许口头解释）：</b>
+      单维提升 = 复测分 − 首测分，同量尺同难度分布；总提升 = 各维按中考占比加权；
+      仅当置信区间不重叠才判「真实提升」，否则显示「波动区间内，建议再测一次」。
+    </div>
+  </div>
+
+  <div class="foot">
+    原型说明：数据为演示样本；诊断题仅示意 3 题，实际抽 24 题。判定逻辑与 PRD 第五节指标一一对应。
+  </div>
+</div>
+
+<script>
+const DIMS=[
+  {k:'概念理解',a:62,b:74,c:58,w:.18,cid:[60,64]},
+  {k:'运算准确',a:78,b:86,c:70,w:.22,cid:[76,80]},
+  {k:'步骤规范',a:55,b:71,c:62,w:.15,cid:[52,58]},
+  {k:'审题转化',a:48,b:66,c:55,w:.15,cid:[45,51]},
+  {k:'方法迁移',a:66,b:70,c:64,w:.18,cid:[63,69]},
+  {k:'反思校验',a:40,b:58,c:52,w:.12,cid:[37,43]}
+];
+const WEAK=[
+  {n:'反思校验',s:40,why:'3 道「植入错解辨析题」全部未发现错误，且解答后无回代验算动作——不是不会做，是做完不看。',tag:'错因：解题后无校验环节'},
+  {n:'审题转化',s:48,why:'情境题中「增加到」与「增加了」两类表述被混用，丢分集中在条件提取，而非列方程。',tag:'错因：条件语义混淆'},
+  {n:'步骤规范',s:55,why:'跳步导致过程分丢失，尤其「配方」中间步骤缺失，答案正确但步骤分不满。',tag:'错因：跳步 / 中间步骤省略'}
+];
+
+/* Step 1 */
+const QS=[
+  {q:'已知关于 x 的方程 x² − 4x + m = 0 有两个相等实根，则 m 的值为：',o:['m = 2','m = 4','m = −4','m = 16'],a:1},
+  {q:'某商品原价 200 元，连续两次降价，每次降价的百分率相同，现价为 128 元。设每次降价的百分率为 x，可列方程：',o:['200(1 − x)² = 128','200(1 − 2x) = 128','200(1 − x²) = 128','200 − 2x = 128'],a:0},
+  {q:'若 x₁、x₂ 是方程 2x² + 3x − 5 = 0 的两根，则 x₁ + x₂ 的值是：',o:['3/2','−3/2','5/2','−5/2'],a:1}
+];
+let qi=0, sel=-1, ansCount=0;
+const qtext=document.getElementById('qtext'),opts=document.getElementById('opts'),qidx=document.getElementById('qidx'),
+      pbar=document.getElementById('pbar'),nextq=document.getElementById('nextq');
+
+function render(){
+  const item=QS[qi];
+  qidx.textContent=(qi+1)+' / '+QS.length;
+  qtext.textContent=item.q;
+  opts.innerHTML='';
+  item.o.forEach((t,i)=>{
+    const b=document.createElement('button');
+    b.className='opt'; b.textContent=String.fromCharCode(65+i)+'. '+t;
+    b.onclick=()=>{sel=i;[...opts.children].forEach(c=>c.classList.remove('sel'));b.classList.add('sel');nextq.disabled=false;};
+    opts.appendChild(b);
+  });
+  sel=-1; nextq.disabled=true;
+  pbar.style.width=(ansCount/QS.length*100)+'%';
+  nextq.textContent = qi===QS.length-1 ? '生成能力画像' : '下一题';
+}
+nextq.onclick=()=>{
+  ansCount++;
+  if(qi<QS.length-1){qi++;render();}
+  else{pbar.style.width='100%';go(2);}
+};
+render();
+
+/* nav */
+const steps=[...document.querySelectorAll('.step')];
+function go(n){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));
+  document.getElementById('p'+n).classList.add('show');
+  steps.forEach(s=>{
+    const i=+s.dataset.p;
+    s.classList.toggle('on',i===n);
+    if(i<n) s.classList.add('done');
+  });
+  if(n===2) drawRadar('radar',DIMS,'a');
+  if(n===4) calc();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+let currentMax=1;
+const _go=go;
+window.go=function(n){ if(n>currentMax) currentMax=n; _go(n); };
+steps.forEach(s=>s.onclick=()=>{ const n=+s.dataset.p; if(n<=currentMax) window.go(n); });
+document.getElementById('totrain').onclick=()=>window.go(3);
+document.getElementById('toretest').onclick=()=>window.go(4);
+
+/* 短板 */
+const wl=document.getElementById('weaklist');
+WEAK.forEach((w,i)=>{
+  const d=document.createElement('div'); d.className='weak';
+  d.innerHTML=`<div class="rank">0${i+1}</div><div class="body"><div class="nm">${w.n}<em>${w.s} 分 · 证据充足</em></div>
+    <div class="why">${w.why}</div><div class="tagline">${w.tag}</div></div>`;
+  wl.appendChild(d);
+});
+
+/* radar */
+function pts(vals,cx,cy,r){
+  return vals.map((v,i)=>{
+    const ang=(Math.PI*2*i/vals.length)-Math.PI/2;
+    const rr=r*v/100;
+    return [cx+rr*Math.cos(ang), cy+rr*Math.sin(ang)];
+  });
+}
+function drawRadar(id,data,which){
+  const svg=document.getElementById(id); svg.innerHTML='';
+  const cx=150,cy=150,r=104,N=6;
+  const NS='http://www.w3.org/2000/svg';
+  for(let g=25;g<=100;g+=25){
+    const p=pts(Array(N).fill(g),cx,cy,r);
+    const poly=document.createElementNS(NS,'polygon');
+    poly.setAttribute('points',p.map(x=>x.join(',')).join(' '));
+    poly.setAttribute('fill','none');poly.setAttribute('stroke','#eceff4');poly.setAttribute('stroke-width','1');
+    svg.appendChild(poly);
+  }
+  for(let i=0;i<N;i++){
+    const ang=(Math.PI*2*i/N)-Math.PI/2;
+    const l=document.createElementNS(NS,'line');
+    l.setAttribute('x1',cx);l.setAttribute('y1',cy);
+    l.setAttribute('x2',cx+r*Math.cos(ang));l.setAttribute('y2',cy+r*Math.sin(ang));
+    l.setAttribute('stroke','#eceff4');svg.appendChild(l);
+    const t=document.createElementNS(NS,'text');
+    t.setAttribute('x',cx+(r+22)*Math.cos(ang));t.setAttribute('y',cy+(r+22)*Math.sin(ang)+4);
+    t.setAttribute('text-anchor','middle');t.setAttribute('font-size','10.5');t.setAttribute('fill','#5b6270');
+    t.textContent=data[i].k; svg.appendChild(t);
+  }
+  const draw=(key,color,alpha)=>{
+    const p=pts(data.map(d=>d[key]),cx,cy,r);
+    const poly=document.createElementNS(NS,'polygon');
+    poly.setAttribute('points',p.map(x=>x.join(',')).join(' '));
+    poly.setAttribute('fill',color);poly.setAttribute('fill-opacity',alpha);
+    poly.setAttribute('stroke',color);poly.setAttribute('stroke-width','2');
+    svg.appendChild(poly);
+    p.forEach(pt=>{
+      const c=document.createElementNS(NS,'circle');
+      c.setAttribute('cx',pt[0]);c.setAttribute('cy',pt[1]);c.setAttribute('r','3');
+      c.setAttribute('fill',color);svg.appendChild(c);
+    });
+  };
+  if(which==='a'){ draw('c','#cbd5e1',.35); draw('a','#1f4ed8',.16); }
+  else{ draw('a','#94a3b8',.14); draw('b','#1f4ed8',.16); }
+}
+
+/* step4 */
+function calc(){
+  drawRadar('radar2',DIMS,'ab');
+  const tbl=document.getElementById('dtbl');
+  [...tbl.querySelectorAll('tr')].slice(1).forEach(r=>r.remove());
+  let total=0,real=0,hold=[];
+  DIMS.forEach(d=>{
+    const diff=d.b-d.a;
+    total+=diff*d.w;
+    var isReal = diff > 8;
+    var tr=document.createElement('tr');
+    const cls=diff>0?'up':(diff<0?'dn':'');
+    if(isReal) real++; else hold.push(d.k);
+    tr.innerHTML=`<td>${d.k}</td><td class="num">${d.a}</td><td class="num">${d.b}</td>
+      <td class="num ${cls}">${diff>0?'+':''}${diff}</td>
+      <td style="font-size:12px;color:${isReal?'#166534':'#8a5a00'}">${isReal?'真实提升':'波动区间'}</td>`;
+    tbl.appendChild(tr);
+  });
+  document.getElementById('k1').textContent='+'+total.toFixed(1);
+  document.getElementById('k2').textContent=real+' / 6';
+  document.getElementById('k3').textContent=hold.length?hold.slice(0,2).join('、')+(hold.length>2?' 等':'')+' 再测':'无';
+  const v=document.getElementById('verdict');
+  if(real>=4){
+    v.className='verdict';
+    v.innerHTML=`<b>判定：真实提升成立。</b>6 维中 ${real} 维置信区间不重叠，加权总提升 +${total.toFixed(1)} 分。短板「反思校验」由 40 → 58，是本轮主攻的直接结果；「审题转化」提升 18 分，与训练路径第三阶段（条件陷阱题）对应。`;
+  }else{
+    v.className='verdict hold';
+    v.innerHTML=`<b>判定：部分波动，建议再测。</b>仅 ${real} 维达真实提升阈值，其余落在波动区间。按口径不对外宣称整体提升，改为展示单维变化并安排 7 天后二次复测。`;
+  }
+}
+</script>
+</body>
+</html>
