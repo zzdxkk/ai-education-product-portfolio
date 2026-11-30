@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>过程级诊断 · 原型</title>
+<style>
+  :root{--ink:#121417;--sub:#5b6270;--line:#e6e8ec;--bg:#f7f8fa;--card:#fff;--ac:#b45309;--ac-soft:#fffbeb;--ok:#22a06b;--bad:#dc2626}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;padding:32px 20px 60px}
+  .wrap{max-width:900px;margin:0 auto}
+  .back{font-size:12px;color:var(--sub);text-decoration:none}
+  header{margin:14px 0 20px}
+  h1{font-size:23px;letter-spacing:-.4px}
+  .sub{font-size:13px;color:var(--sub);margin-top:8px;line-height:1.75}
+  .who{display:inline-block;margin-top:10px;font-size:11px;color:var(--sub);background:#fff;border:1px solid var(--line);padding:4px 8px;border-radius:6px}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px;margin-bottom:14px}
+  .qtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
+  .qtxt{font-size:14px;line-height:1.9;background:#fbfcfd;border-radius:9px;padding:14px 16px;border:1px solid var(--line)}
+  .qtxt b{font-weight:600}
+
+  .steps{margin-top:16px;display:flex;flex-direction:column;gap:8px}
+  .s{display:grid;grid-template-columns:34px 1fr 26px;gap:10px;align-items:center;padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:#fbfcfd;transition:.2s}
+  .s .no{font-size:11px;color:var(--sub);font-weight:600}
+  .s .tx{font-size:13.5px;line-height:1.7;font-family:"SF Mono",Menlo,Consolas,monospace;letter-spacing:.2px}
+  .s .mk{text-align:center;font-size:14px}
+  .s.ok{border-color:#cbeed9;background:#f6fdf9}
+  .s.ok .mk{color:var(--ok)}
+  .s.err{border-color:#fecaca;background:#fff7f7;box-shadow:0 0 0 3px #fef2f2}
+  .s.err .mk{color:var(--bad)}
+  .s.err .tx{color:#7f1d1d}
+  .s.scan{border-color:#fde5b0;background:#fffdf5}
+  .badge-first{font-size:10px;background:#fef2f2;color:#b42318;border:1px solid #fecaca;border-radius:5px;padding:2px 6px;margin-left:8px;vertical-align:middle}
+
+  .row{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+  .btn{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+  .btn:hover{filter:brightness(1.08)}.btn:disabled{background:#cbd5e1;cursor:not-allowed}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:500}
+  .hint{font-size:11.5px;color:var(--sub);line-height:1.8}
+
+  #result{display:none;margin-top:6px}
+  #result.on{display:block;animation:fade .3s}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .diag{background:#fff;border:1px solid var(--line);border-radius:13px;padding:20px}
+  .dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .dh b{font-size:15px}
+  .conf{font-size:11px;padding:3px 8px;border-radius:6px;background:#f0fdf4;color:#166534;border:1px solid #bbf7d0}
+  .layer{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+  .lchip{font-size:11.5px;border:1px solid var(--line);border-radius:7px;padding:5px 9px;color:var(--sub);background:#fbfcfd}
+  .lchip.on{border-color:#fcd9a5;background:var(--ac-soft);color:#92400e;font-weight:600}
+  .why{font-size:13px;line-height:1.9;color:#2c313a;background:#fbfcfd;border-radius:9px;padding:14px 16px;border:1px solid var(--line)}
+  .why b{color:var(--ac)}
+  .fix{margin-top:14px;border-left:3px solid var(--ac);padding:2px 0 2px 14px}
+  .fix .lb{font-size:11px;color:var(--sub);margin-bottom:5px}
+  .fix .tx{font-size:13px;line-height:1.9}
+  .fix .tx b{font-weight:600}
+  .mini{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .mq{font-size:12px;background:#fff;border:1px solid var(--line);border-radius:7px;padding:7px 10px;color:#2c313a}
+  .none{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534;border-radius:9px;padding:13px 15px;font-size:13px;line-height:1.8}
+  .foot{margin-top:24px;font-size:11px;color:#98a0ae;line-height:1.9;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 返回作品集</a>
+  <header>
+    <h1>数学解题「过程级」诊断与错因归因</h1>
+    <div class="sub">不给答案，只回答一个问题：你从哪一步开始走偏的。</div>
+    <div class="who">对标：严慈文化（能力项 + 错题关联）· 学习机厂商 · 02 项目的技术内核</div>
+  </header>
+
+  <div class="card">
+    <div class="qtop">
+      <div style="font-size:12px;color:var(--sub)"><b style="color:var(--ink)">示例 1 / 2</b>　初中数学 · 解答题 · 学生手写已识别</div>
+      <button class="btn ghost" id="swap" style="padding:6px 12px;font-size:11.5px">换一道</button>
+    </div>
+    <div class="qtxt" id="qtxt"></div>
+    <div class="steps" id="steps"></div>
+    <div class="row">
+      <button class="btn" id="diagBtn">诊断这份解答</button>
+      <span class="hint">判定链路：符号等价校验 → 定位首个偏离 → 60 项标签内选错因 → 低置信转人工</span>
+    </div>
+  </div>
+
+  <div id="result">
+    <div class="diag">
+      <div class="dh"><b id="dtitle">诊断结果</b><span class="conf" id="conf">高置信 · 可直接展示</span></div>
+      <div class="layer" id="layers"></div>
+      <div class="why" id="why"></div>
+      <div class="fix">
+        <div class="lb">最小补救动作（不是再练十题）</div>
+        <div class="tx" id="fixTx"></div>
+        <div class="mini" id="miniQ"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">原型说明：步骤切分与等价校验由符号计算完成（此处以固定数据模拟），归因限定在标签库内选择；置信度不足时不输出结论，转人工。</div>
+</div>
+
+<script>
+const SAMPLE=[
+ {
+  q:`<b>题目：</b>解方程 x² − 4x + 3 = 0`,
+  steps:[
+   {tx:'x² − 4x + 3 = 0', ok:true},
+   {tx:'(x − 2)² − 1 = 0', ok:true},
+   {tx:'(x − 2)² = 1', ok:true},
+   {tx:'x − 2 = 1', ok:false},
+   {tx:'x = 3', ok:false}
+  ],
+  first:3,
+  layers:{L1:false,L2:true,L3:false,L4:false},
+  why:`<b>首个偏离点在 S4：</b>(x−2)²=1 两边开方时，只取了 <b>x−2 = 1</b>，漏掉了 <b>x−2 = −1</b>。<br>S5 的 x=3 是这个错误的连锁结果，不单独归因。<br><br>从卷面看，学生前 3 步配方完全正确，说明<b>方法没问题</b>；问题出在「开方取正负」这个固定动作没有形成——属于方法层（L2）而非知识层。`,
+  fix:`做 3 道<b>「开方取正负」对比题</b>：每题给两组解（只取正 / 取正负），让学生圈出哪组完整并说明理由。不做新题，只做辨析。`,
+  mini:['x²=4 → ?','(x−1)²=9 → ?','(2x+1)²=16 → ?'],
+  title:'错因：开方漏负根（L2 方法层）'
+ },
+ {
+  q:`<b>题目：</b>某商品原价 200 元，连续两次降价，每次降价的百分率相同，现价 128 元。求每次降价的百分率。`,
+  steps:[
+   {tx:'设每次降价百分率为 x', ok:true},
+   {tx:'200(1 − 2x) = 128', ok:false},
+   {tx:'1 − 2x = 0.64', ok:false},
+   {tx:'2x = 0.36，x = 0.18', ok:false},
+   {tx:'答：每次降价 18%', ok:false}
+  ],
+  first:1,
+  layers:{L1:false,L2:false,L3:false,L4:true},
+  why:`<b>首个偏离点在 S2：</b>把「连续两次、每次降相同百分率」写成 <b>200(1−2x)</b>，正确应为 <b>200(1−x)²</b>。<br>这不是算错，是<b>把「两次各降 x」压缩成了「一次降 2x」</b>——典型的条件语义误读（L4 审题层）。<br><br>S3–S5 全部正确，且解得 x=18%，答案数值本身没有明显荒谬感，所以学生自己很难发现。`,
+  fix:`做<b>条件翻译练习</b>：只把中文条件写成数学式，不解题。重点辨析「增加到 / 增加了」「连续两次 / 一共」「相同百分率 / 相同金额」。`,
+  mini:['连续两次降价 10% ＝ ?','先涨 10% 再降 10% ＝ ?','降价到 80% ＝ 降价 ?'],
+  title:'错因：连续变化写成了一次性（L4 审题层）'
+ }
+];
+let idx=0, scanned=false;
+const qtxt=document.getElementById('qtxt'),stepsEl=document.getElementById('steps'),
+      res=document.getElementById('result'),diagBtn=document.getElementById('diagBtn');
+
+function render(){
+  const d=SAMPLE[idx];
+  qtxt.innerHTML=d.q;
+  stepsEl.innerHTML='';
+  d.steps.forEach((s,i)=>{
+    const el=document.createElement('div'); el.className='s';
+    el.innerHTML=`<div class="no">S${i+1}</div><div class="tx">${s.tx}</div><div class="mk"></div>`;
+    stepsEl.appendChild(el);
+  });
+  res.classList.remove('on');
+  diagBtn.textContent='诊断这份解答'; diagBtn.disabled=false;
+  scanned=false;
+}
+document.getElementById('swap').onclick=()=>{ idx=(idx+1)%SAMPLE.length; render(); };
+
+diagBtn.onclick=function(){
+  if(scanned){ render(); return; }
+  this.disabled=true; this.textContent='正在校验步骤等价性…';
+  const els=[...stepsEl.children];
+  let i=0;
+  const timer=setInterval(()=>{
+    if(i<els.length){ els[i].classList.add('scan'); i++; }
+    else{
+      clearInterval(timer);
+      finish();
+    }
+  },320);
+};
+
+function finish(){
+  const d=SAMPLE[idx], els=[...stepsEl.children];
+  els.forEach((el,i)=>{
+    el.classList.remove('scan');
+    if(i<d.first){ el.classList.add('ok'); el.querySelector('.mk').textContent='✓'; }
+    else if(i===d.first){
+      el.classList.add('err');
+      el.querySelector('.mk').textContent='✗';
+      el.querySelector('.tx').innerHTML=d.steps[i].tx+'<span class="badge-first">首个偏离点</span>';
+      el.querySelector('.no').innerHTML='S'+(i+1);
+    }else{
+      el.style.opacity='.55';
+    }
+  });
+  document.getElementById('dtitle').textContent=d.title;
+  const layers=[['L1','知识层'],['L2','方法层'],['L3','执行层'],['L4','审题层']];
+  document.getElementById('layers').innerHTML=layers.map(([k,n])=>{
+    const on=d.layers[k];
+    return `<span class="lchip ${on?'on':''}">${n} ${on?'●命中':'○未命中'}</span>`;
+  }).join('');
+  document.getElementById('why').innerHTML=d.why;
+  document.getElementById('fixTx').innerHTML=d.fix;
+  document.getElementById('miniQ').innerHTML=d.mini.map(q=>`<span class="mq">${q}</span>`).join('');
+  res.classList.add('on');
+  diagBtn.textContent='重新演示'; diagBtn.disabled=false; scanned=true;
+  res.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+render();
+</script>
+</body>
+</html>
