@@ -141,13 +141,128 @@
           <div class="card" style="margin-bottom:14px">
             <h3>错得最多的三个点 · 都指到具体错因</h3>
             <div class="why"><div class="nm">顶点式配方符号错误<em>31% 的学生</em></div><div class="tx">典型错例：y=x²−4x+3 配成 (x−2)²−1，但写成 (x+2)²−1。不是不会配，是「减号后面变号」这一步没有固定动作。</div></div>
-            <div class="why"><div class="nm">开口方向与 a 的符号混淆<em>22%</em></div><row></div>
-            <div class="why" style="border-color:#e6e8ec"><div class="nm">闭区间最值只代顶点<em>18%</em></div><div class="tx">题目要求 x∈[0,3] 的最值，学生只算顶点，没比较端点值。</div></row></div>
+            <div class="why"><div class="nm">开口方向与 a 的符号混淆<em>22%</em></div><div class="tx">看到 a=2 就说「开口向下」，原因是把「|a| 越大越瘦」和「a 的正负决定方向」两件事记混了。</div></div>
+            <div class="why" style="border-color:#e6e8ec"><div class="nm">闭区间最值只代顶点<em>18%</em></div><div class="tx">题目要求 x∈[0,3] 的最值，学生只算顶点，没比较端点值。</div></div>
+          </div>
+
+          <div class="card">
+            <h3>明天课上直接能用的三件事</h3>
+            <div class="act"><div class="n">1</div><div class="tx"><b>必讲题：</b>y=x²−4x+3 配方全过程（板书分四步，第 3 步「变号」用红笔）<br><span style="color:var(--sub);font-size:11.5px">讲法建议：先让 3 名学生上台写，故意留一处符号错，让全班找</span></div></div>
+            <div class="act"><div class="n">2</div><div class="tx"><b>必讲题：</b>求 y=x²−2x 在 [0,3] 上的最值（端点 vs 顶点对比表）</div></div>
+            <div class="act"><div class="n">3</div><div class="tx"><b>要单独找的 3 人：</b>李××（连续两周配方错）、王××（作业完成但全错，疑似抄）、陈××（上课走神但测验高分，需确认是否学有余力）<br><span style="color:var(--sub);font-size:11.5px">开场话术：「我看你这次配方卡在同一步，我们一起走一遍，就三步」</span></div></div>
           </div>
         </div>
       </div>
     </div>
+
+    <div class="view" id="v-msg">
+      <div class="cols">
+        <div class="card">
+          <h3>选择模板</h3>
+          <div class="field"><label>场景</label><select id="mtype"><option value="up">进步型（本周有提升）</option><option value="wave">波动型（成绩起伏）</option><option value="focus">需关注型（连续下滑）</option></select></div>
+          <div class="field"><label>学生</label><select><option>李××</option><option>王××</option><option>陈××</option></select></div>
+          <button class="btn" id="msgBtn" style="margin-top:4px">生成话术</button>
+          <div class="warn"><b>内置禁用词：</b>落后、拖后腿、必须、再不…就…、别人家孩子、危险。<br>生成后仍需老师手动点「发送」，不自动推送到家长群。</div>
+        </div>
+        <div class="out" id="msgout"><div class="blk"><div class="hd"><b>话术预览</b></div><p style="font-size:12px;color:var(--sub)">选择场景后点击生成。每条话术都对应一个具体数据点，不说空话。</p></div></div>
+      </div>
+    </div>
+
+    <div class="view" id="v-kb">
+      <div class="card" style="margin-bottom:14px">
+        <h3>校本知识库 · 所有生成的来源</h3>
+        <table style="width:100%;border-collapse:collapse;font-size:12.5px">
+          <tr style="color:var(--sub);font-size:11.5px"><th style="text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)">资源</th><th style="text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)">用途</th><th style="text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)">状态</th></tr>
+          <tr><td style="padding:10px;border-bottom:1px solid #f1f3f6">人教版九年级上册 · 第 22 章</td><td style="padding:10px;border-bottom:1px solid #f1f3f6">教材原文与例题</td><td style="padding:10px;border-bottom:1px solid #f1f3f6;color:#22a06b">已索引 · 可引用</td></tr>
+          <tr><td style="padding:10px;border-bottom:1px solid #f1f3f6">义务教育数学课程标准（2022）</td><td style="padding:10px;border-bottom:1px solid #f1f3f6">目标条目对齐</td><td style="padding:10px;border-bottom:1px solid #f1f3f6;color:#22a06b">已索引 · 可引用</td></tr>
+          <tr><td style="padding:10px;border-bottom:1px solid #f1f3f6">校本题库（本学期 1,240 题）</td><td style="padding:10px;border-bottom:1px solid #f1f3f6">分层作业只从这里选</td><td style="padding:10px;border-bottom:1px solid #f1f3f6;color:#22a06b">已索引 · 带标签</td></tr>
+          <tr><td style="padding:10px;border-bottom:1px solid #f1f3f6">近三年校本月考卷</td><td style="padding:10px;border-bottom:1px solid #f1f3f6">高频考点权重</td><td style="padding:10px;border-bottom:1px solid #f1f3f6;color:#d97706">部分索引</td></tr>
+        </table>
+        <div style="font-size:11.5px;color:var(--sub);line-height:1.85;margin-top:12px">规则：任何一段生成的文字，必须能点回这里的一条资源。点不回去的，标灰并要求老师确认——<b style="color:var(--ink)">不可溯源的内容不进课堂</b>。</div>
+      </div>
+    </div>
+
+    <div class="foot">原型说明：内容为演示样本，教学判断基于虚构班级数据。真实版本中，所有数值来自数据库计算，模型只负责组织语言。</div>
   </main>
 </div>
+
+<script>
+const navs=[...document.querySelectorAll('.nav a')];
+const views={plan:'v-plan',data:'v-data',msg:'v-msg',kb:'v-kb'};
+const titles={plan:'备课助手',data:'学情报告',msg:'家长沟通',kb:'校本知识库'};
+const ctxs={plan:'初三数学 · 人教版本 · 本周进度：二次函数图象与性质',data:'初三(3)班 · 47 人 · 统计周期：本周（周一至周五）',msg:'发送前需教师确认，不自动推送',kb:'共 4 类资源 · 3 类已索引'};
+navs.forEach(a=>a.onclick=()=>{
+  navs.forEach(x=>x.classList.remove('on')); a.classList.add('on');
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  document.getElementById(views[a.dataset.v]).classList.add('on');
+  document.getElementById('ttl').textContent=titles[a.dataset.v];
+  document.getElementById('ctx').textContent=ctxs[a.dataset.v];
+  const b=document.getElementById('genBtn'); b.style.display=a.dataset.v==='plan'?'inline-block':'none';
+});
+
+const out=document.getElementById('out');
+const BLOCKS=[
+ {t:'教学目标<span class="src" title="课标 3.2.1 二次函数">课标 3.2.1</span>',
+  h:`<ul>
+   <li><b>记忆理解：</b>能说出 y=ax²+bx+c 中 a、b、c 各自对图象的影响（开口方向 / 对称轴 / 与 y 轴交点）。</li>
+   <li><b>应用分析：</b>给定一般式，能通过配方写出顶点式，并画出简图（顶点、对称轴、两个特征点）。</li>
+   <li><b>迁移评价：</b>给定闭区间，能判断最值取在顶点还是端点，并说明理由。</li>
+  </ul>
+  <div class="chips"><span class="chip">可测动词：说出 / 写出 / 判断 / 说明</span><span class="chip">禁用：了解、体会</span></div>`},
+ {t:'课堂流程 · 40 分钟<span class="src" title="校本进度表">校本进度</span>',
+  h:`<div class="tl">
+   <div class="row"><div class="t">0–5&#39;</div><div class="c"><b>导入：</b>抛一个反例——「a=2，为什么有人画成开口向下？」引出 a 的符号作用。</div></div>
+   <div class="row"><div class="t">5–25&#39;</div><div class="c"><b>新授：</b>配方四步板书（提、配、收、验），第 3 步变号用红笔；随后以 y=x²−4x+3 完整走一遍。<br><span style="color:#5b6270;font-size:11.5px">针对本班：上节课配方错误率高，此环节多留 3 分钟</span></div></div>
+   <div class="row"><div class="t">25–37&#39;</div><div class="c"><b>练习：</b>3 道配方题（含 1 道需变号的陷阱题），同桌互改。</div></div>
+   <div class="row"><div class="t">37–40&#39;</div><div class="c"><b>小结：</b>一句话口诀 + 布置分层作业。</div></div>
+  </div>
+  <div class="chips"><span class="chip">时长合计 40&#39; ✓</span></div>`},
+ {t:'分层作业 · 只从校本题库选<span class="src" title="校本题库">题库 1,240 题</span>',
+  h:`<ul>
+   <li><b>A 层（必做 5 题）：</b>配方基础 ×3、读图判断 ×2　<span style="color:#5b6270;font-size:11px">预计 12 分钟</span></li>
+   <li><b>B 层（选做 3 题）：</b>含参数 a 的配方 ×2、闭区间最值 ×1　<span style="color:#5b6270;font-size:11px">预计 15 分钟</span></li>
+   <li><b>C 层（挑战 1 题）：</b>已知顶点与一个交点，反求解析式　<span style="color:#5b6270;font-size:11px">预计 8 分钟</span></li>
+  </ul>
+  <div class="chips"><span class="chip">总作业量 ≈ 27 分钟（低于本班 30 分钟上限）</span><span class="chip">未使用模型现编题</span></div>`},
+ {t:'提问脚本 · 5 问 + 预判 3 种错答<span class="src" title="教研组沉淀">教研组模板</span>',
+  h:`<ul>
+   <li><b>Q1</b>「a 变了，图象哪变了？」<br><span style="color:#5b6270;font-size:11.5px">预判：说成「左右移动」→ 用两支粉笔演示开口方向</span></li>
+   <li><b>Q2</b>「配方第一步为什么先提 a？」<br><span style="color:#5b6270;font-size:11.5px">预判：答「公式要求」→ 用 x²−4x+3 与 2x²−8x+6 对比</span></li>
+   <li><b>Q3</b>「(x−2)²−1 里，−1 是怎么来的？」<br><span style="color:#5b6270;font-size:11.5px">预判：说「抄的」→ 回到完全平方公式展开验证</span></li>
+   <li><b>Q4</b>「闭区间最值，为什么不能只看顶点？」<br><span style="color:#5b6270;font-size:11.5px">预判：答「老师说要看」→ 画 [0,3] 上的图象，标两个端点</span></li>
+   <li><b>Q5</b>「今天这道题，最容易错哪一步？」<br><span style="color:#5b6270;font-size:11.5px">让学生自己说，用于回收注意力</span></li>
+  </ul>`}
+];
+
+document.getElementById('genBtn').onclick=function(){
+  const btn=this; btn.disabled=true; btn.textContent='生成中…';
+  out.innerHTML='';
+  BLOCKS.forEach((b,i)=>{
+    const el=document.createElement('div'); el.className='blk';
+    el.innerHTML=`<div class="hd"><b>${b.t}</b></div><div class="skl" style="width:70%"></div><div class="skl" style="width:92%"></div><div class="skl" style="width:55%"></div>`;
+    out.appendChild(el);
+    setTimeout(()=>{
+      el.innerHTML=`<div class="hd"><b>${b.t}</b><button class="btn ghost sm" onclick="this.parentElement.parentElement.querySelector('.bd').style.outline='2px dashed #cbd5e1';setTimeout(()=>this.parentElement.parentElement.querySelector('.bd').style.outline='',900)">编辑</button></div><div class="bd">${b.h}</div>`;
+      if(i===BLOCKS.length-1){btn.disabled=false;btn.textContent='重新生成';}
+    }, 700+i*450);
+  });
+};
+
+const MSG={
+ up:{who:'进步型 · 李××',tx:`李妈妈您好，这周李××在二次函数这块有明显进展：配方题从上周错 4 道到本周错 1 道，尤其是「变号」这一步现在会自己检查了。<br><br>建议家里做一件事：让他把本周那道错题讲给您听一遍（不用讲对，讲清楚就行）。讲得出来，说明真懂了。`},
+ wave:{who:'波动型 · 王××',tx:`王爸爸您好，王××这周成绩有起伏：作业完成率是满的，但正确率从 78% 降到 61%。我看了卷面，主要卡在配方第三步，不是态度问题，是这一步还没形成固定动作。<br><br>下周我会在课上单独带他走两遍，家里这段时间不用加练，先把作业里的错题重做一遍就好。`},
+ focus:{who:'需关注型 · 陈××',tx:`陈妈妈您好，和陈××聊一下最近两周的情况：作业提交正常，但测验连续两次在同一个知识点失分（二次函数配方）。<br><br>我这边会安排一次单独辅导。家里想请您帮个忙：这周他做作业时，您留意一下是不是做到一半就停了——如果是，告诉我，我调整作业量。`}
+};
+document.getElementById('msgBtn').onclick=function(){
+  const t=document.getElementById('mtype').value;
+  const o=document.getElementById('msgout');
+  o.innerHTML='<div class="blk"><div class="hd"><b>话术预览</b></div><div class="skl" style="width:80%"></div><div class="skl" style="width:95%"></div><div class="skl" style="width:60%"></div></div>';
+  setTimeout(()=>{
+    o.innerHTML=`<div class="blk"><div class="hd"><b>话术预览</b><span class="src">依据：本周作业与测验记录</span></div>
+      <div class="msg"><div class="who">${MSG[t].who}</div>${MSG[t].tx}</div>
+      <div class="chips"><span class="chip">禁用词检查：通过</span><span class="chip">含 2 个具体数据点</span><span class="chip">待教师确认后发送</span></div></div>`;
+  },900);
+};
+</script>
 </body>
 </html>
