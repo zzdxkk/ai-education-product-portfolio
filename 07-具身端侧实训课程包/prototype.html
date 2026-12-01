@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>具身/端侧 AI 实训课程包 · 原型</title>
+<style>
+  :root{--ink:#121417;--sub:#5b6270;--line:#e6e8ec;--bg:#f5f7f6;--card:#fff;--ac:#166534;--ac-soft:#f0fdf4;--ok:#15803d;--bad:#b42318}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;padding:30px 20px 50px}
+  .wrap{max-width:940px;margin:0 auto}
+  .back{font-size:12px;color:var(--sub);text-decoration:none}
+  header{margin:14px 0 18px}
+  h1{font-size:23px;letter-spacing:-.4px}
+  .sub{font-size:13px;color:var(--sub);margin-top:8px;line-height:1.75}
+  .who{display:inline-block;margin-top:10px;font-size:11px;color:var(--sub);background:#fff;border:1px solid var(--line);padding:4px 8px;border-radius:6px}
+
+  .tabs{display:flex;gap:6px;margin:20px 0 14px}
+  .t{font-size:12px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--sub);font-family:inherit}
+  .t.on{background:var(--ac-soft);border-color:#bbf7d0;color:var(--ac);font-weight:600}
+
+  .card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px;margin-bottom:14px}
+  h3{font-size:13.5px;margin-bottom:12px}
+
+  .exps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+  .e{border:1px solid var(--line);border-radius:11px;padding:14px;cursor:pointer;transition:.16s;background:#fff}
+  .e:hover{border-color:#bbf7d0;background:#fbfefc}
+  .e.on{border-color:#86efac;background:var(--ac-soft);box-shadow:0 0 0 3px #f0fdf4}
+  .e .id{font-size:10.5px;color:var(--ac);font-weight:700;letter-spacing:.5px}
+  .e .nm{font-size:13.5px;font-weight:600;margin-top:5px}
+  .e .cp{font-size:11.5px;color:var(--sub);line-height:1.7;margin-top:7px}
+
+  .cols{display:grid;grid-template-columns:1fr 300px;gap:14px;align-items:start}
+  @media(max-width:830px){.cols{grid-template-columns:1fr}}
+
+  .stage{position:relative;height:190px;border-radius:10px;background:linear-gradient(#0f172a,#1e293b);overflow:hidden;display:flex;align-items:center;justify-content:center}
+  .belt{position:absolute;left:0;right:0;bottom:34px;height:18px;background:#334155;border-top:2px solid #475569}
+  .blk{position:absolute;bottom:52px;width:26px;height:26px;border-radius:4px;transition:left 1.2s linear}
+  .arm{position:absolute;right:54px;bottom:78px;width:10px;height:60px;background:#64748b;transition:transform .4s}
+  .arm:after{content:'';position:absolute;left:-10px;top:-8px;width:30px;height:10px;background:#94a3b8}
+  .hud{position:absolute;left:10px;top:10px;color:#94a3b8;font-size:10px;font-family:Menlo,monospace;line-height:1.7}
+
+  .btn{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;margin-top:12px}
+  .btn:hover{filter:brightness(1.1)}.btn:disabled{background:#cbd5e1}
+
+  table{width:100%;border-collapse:collapse;font-size:12px}
+  th{text-align:left;font-size:11px;color:var(--sub);font-weight:500;padding:8px;border-bottom:1px solid var(--line)}
+  td{padding:9px 8px;border-bottom:1px solid #f3f4f7;line-height:1.7}
+  td.k{width:96px;color:var(--sub);font-size:11.5px}
+
+  .metric{display:flex;gap:22px;margin-top:12px;flex-wrap:wrap;font-size:11.5px;color:var(--sub)}
+  .metric b{display:block;font-size:18px;color:var(--ink);margin-bottom:2px;font-variant-numeric:tabular-nums}
+  .foot{margin-top:22px;font-size:11px;color:#98a0ae;line-height:1.9;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 返回作品集</a>
+  <header>
+    <h1>具身 / 端侧 AI 实训课程包</h1>
+    <div class="sub">不做教具本体，做「让教具能被教会用」的那层软件与课程——硬件厂商最缺、学校最需要。</div>
+    <div class="who">对标：星网锐捷（具身智能实训 / 端侧 AI 硬件配套软件）</div>
+  </header>
+
+  <div class="tabs">
+    <div class="t on" data-v="p1">课程包 · 3 个实验</div>
+    <div class="t" data-v="p2">实训室建设方案</div>
+  </div>
+
+  <div id="p1">
+    <div class="exps" id="exps"></div>
+
+    <div class="cols" style="margin-top:14px">
+      <div class="card">
+        <h3 id="ename">E1 视觉抓取 · 感知→决策→执行闭环</h3>
+        <div class="stage" id="stage">
+          <div class="hud" id="hud">SIM · 640×480 · 30fps<br>threshold: 0.65 → 0.82<br>state: READY</div>
+          <div class="belt"></div>
+          <div class="blk" id="blk" style="left:30px;background:#ef4444"></div>
+          <div class="blk" style="left:120px;background:#3b82f6"></div>
+          <div class="blk" style="left:210px;background:#22c55e"></div>
+          <div class="arm" id="arm"></div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <button class="btn" id="run">运行仿真（20 次抓取）</button>
+          <span style="font-size:11px;color:var(--sub)">失败 2 秒复位，一节课能试 50 次；真机只能试 5 次</span>
+        </div>
+        <div class="metric">
+          <div>抓取成功率<b id="m1">—</b></div>
+          <div>误抓率<b id="m2">—</b></div>
+          <div>平均耗时<b id="m3">—</b></div>
+          <div>碰撞次数<b id="m4">—</b></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>评测点（不只判成没成）</h3>
+        <table>
+          <tr><th>维度</th><th>分值</th><th>判法</th></tr>
+          <tr><td class="k">任务达成</td><td>50</td><td>成功率 ≥85%、单次 ≤4.5s</td></tr>
+          <tr><td class="k">参数调优</td><td>25</td><td>看改参记录：是否解释阈值与光照的关系</td></tr>
+          <tr><td class="k">解释能力</td><td>25</td><td>200 字说明「为什么这样调」，rubric 打分</td></tr>
+        </table>
+        <div style="font-size:11px;color:var(--sub);line-height:1.8;margin-top:12px">能跑通但说不清，等于没学会。第三维是刻意的。</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>常见故障手册（课程包里最值钱的部分）</h3>
+      <table>
+        <tr><th>现象</th><th>先查哪一环</th><th>典型原因</th></tr>
+        <tr><td class="k">识别不到红色块</td><td>感知</td><td>光照过曝；HSV 阈值区间写反</td></tr>
+        <tr><td class="k">抓起来了但掉落</td><td>执行</td><td>夹爪压力不足；抓取点偏移 2px</td></tr>
+        <tr><td class="k">抓错颜色</td><td>决策</td><td>多目标时未排序；置信度阈值过低</td></tr>
+        <tr><td class="k">机械臂来回抖</td><td>执行</td><td>PID 参数震荡；限位未标定</td></tr>
+      </table>
+      <div style="font-size:11px;color:var(--sub);line-height:1.8;margin-top:12px">排查顺序是工程直觉，必须教：<b style="color:var(--ink)">先感知 → 再决策 → 最后执行</b>。顺序反了，学生会一直在拧机械臂。</div>
+    </div>
+  </div>
+
+  <div id="p2" style="display:none">
+    <div class="card">
+      <h3>实训室配置清单（按 40 人 / 2 人一组）</h3>
+      <table>
+        <tr><th>项</th><th>数量</th><th>说明</th></tr>
+        <tr><td class="k">仿真席位</td><td>20（可 40 并发）</td><td>浏览器运行，机房现有 PC 即可</td></tr>
+        <tr><td class="k">实体教具</td><td>4 套</td><td>2 人一组轮换，其余用仿真</td></tr>
+        <tr><td class="k">端侧开发板</td><td>10 块</td><td>限算力环境，配 E2 实验</td></tr>
+        <tr><td class="k">教师机</td><td>1</td><td>可投屏演示、下发实验</td></tr>
+      </table>
+      <div style="font-size:11.5px;color:var(--sub);line-height:1.8;margin-top:12px">关键判断：<b style="color:var(--ink)">不为 40 人配 40 套硬件</b>。仿真打底 + 少量真机，是预算与效果的最优解，也是投标时最有说服力的一段。</div>
+    </div>
+    <div class="card">
+      <h3>课时安排（1 学期 32 学时）</h3>
+      <table>
+        <tr><th>模块</th><th>学时</th><th>内容</th></tr>
+        <tr><td class="k">闭环认知</td><td>4</td><td>感知-决策-执行的整体图，先建框架再拆模块</td></tr>
+        <tr><td class="k">E1 视觉抓取</td><td>10</td><td>仿真跑通 → 参数调优 → 真机验证</td></tr>
+        <tr><td class="k">E2 端侧唤醒</td><td>10</td><td>约束下的推理，重点在时延与内存</td></tr>
+        <tr><td class="k">E3 路径规划</td><td>6</td><td>避障与重规划</td></tr>
+        <tr><td class="k">综合考核</td><td>2</td><td>任务达成 + 解释答辩</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="foot">原型说明：仿真画面为示意，指标为演示值。真实课程包中每个实验含实验手册、起始代码、评测脚本与故障手册四件，随交付一并移交学校。</div>
+</div>
+
+<script>
+const EXPS=[
+ {id:'E1',nm:'视觉抓取',cp:'感知→决策→执行闭环；识别并抓取指定颜色方块',hud:'threshold 0.65→0.82 · HSV 红'},
+ {id:'E2',nm:'端侧语音唤醒',cp:'端侧推理与资源约束：限 2GB 内存、200ms 时延',hud:'wakeword: "hey robot" · int8 量化'},
+ {id:'E3',nm:'路径规划',cp:'约束下决策：货架间避障取货 + 重规划',hud:'A* / DWA · 动态障碍'}
+];
+const exps=document.getElementById('exps');
+EXPS.forEach((e,i)=>{
+  const d=document.createElement('div'); d.className='e'+(i===0?' on':'');
+  d.innerHTML=`<div class="id">${e.id}</div><div class="nm">${e.nm}</div><div class="cp">${e.cp}</div>`;
+  d.onclick=()=>{
+    document.querySelectorAll('.e').forEach(x=>x.classList.remove('on')); d.classList.add('on');
+    document.getElementById('ename').textContent=e.id+' '+e.nm;
+    document.getElementById('hud').innerHTML='SIM · 640×480 · 30fps<br>'+e.hud+'<br>state: READY';
+    reset();
+  };
+  exps.appendChild(d);
+});
+
+const blk=document.getElementById('blk'), arm=document.getElementById('arm');
+function reset(){
+  blk.style.left='30px';
+  arm.style.transform='none';
+  ['m1','m2','m3','m4'].forEach(id=>document.getElementById(id).textContent='—');
+}
+
+document.getElementById('run').onclick=function(){
+  this.disabled=true; this.textContent='仿真运行中…';
+  let n=0;
+  const t=setInterval(()=>{
+    const left=30+n*12;
+    blk.style.left=left+'px';
+    if(left>190 && left<230){ arm.style.transform='rotate(-18deg)'; }
+    n++;
+    if(n>20){
+      clearInterval(t);
+      this.disabled=false; this.textContent='再跑一次';
+      document.getElementById('m1').textContent='17/20';
+      document.getElementById('m2').textContent='1/20';
+      document.getElementById('m3').textContent='3.8s';
+      document.getElementById('m4').textContent='1';
+    }
+  },90);
+};
+
+document.querySelectorAll('.t').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.t').forEach(x=>x.classList.remove('on')); t.classList.add('on');
+  document.getElementById('p1').style.display = t.dataset.v==='p1'?'block':'none';
+  document.getElementById('p2').style.display = t.dataset.v==='p2'?'block':'none';
+});
+</script>
+</body>
+</html>
