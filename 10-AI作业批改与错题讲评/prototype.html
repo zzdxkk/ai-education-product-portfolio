@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>作业批改 + 错题讲评 · 原型</title>
+<style>
+  :root{--ink:#121417;--sub:#5b6270;--line:#e6e8ec;--bg:#f4f5f8;--card:#fff;--ac:#be185d;--ac-soft:#fff1f6;--ok:#15803d;--bad:#b42318}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;padding:30px 20px 50px}
+  .wrap{max-width:940px;margin:0 auto}
+  .back{font-size:12px;color:var(--sub);text-decoration:none}
+  header{margin:14px 0 18px}
+  h1{font-size:23px;letter-spacing:-.4px}
+  .sub{font-size:13px;color:var(--sub);margin-top:8px;line-height:1.75}
+  .who{display:inline-block;margin-top:10px;font-size:11px;color:var(--sub);background:#fff;border:1px solid var(--line);padding:4px 8px;border-radius:6px}
+
+  .cols{display:grid;grid-template-columns:312px 1fr;gap:22px;align-items:start;margin-top:22px}
+  @media(max-width:800px){.cols{grid-template-columns:1fr}}
+
+  .phone{width:312px;height:600px;background:#0b0f14;border-radius:28px;padding:10px;box-shadow:0 16px 40px rgba(15,23,42,.18)}
+  .screen{width:100%;height:100%;background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+  .sb{height:26px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;font-size:10px;color:#64748b;border-bottom:1px solid #f1f3f6}
+  .body{flex:1;overflow-y:auto;padding:16px}
+
+  .btn{background:var(--ac);color:#fff;border:0;border-radius:9px;padding:10px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;width:100%}
+  .btn:hover{filter:brightness(1.08)}.btn:disabled{background:#cbd5e1}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:500}
+
+  .photo{height:150px;border-radius:10px;background:repeating-linear-gradient(0deg,#fbfcfd,#fbfcfd 26px,#eef2f7 27px);border:1px solid var(--line);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px}
+  .ls{font-family:"SF Mono",Menlo,monospace;font-size:13px;color:#334155;opacity:0;transition:.3s}
+  .ls.on{opacity:1}
+  .chk{position:absolute;right:10px;font-size:16px}
+  .score{display:flex;justify-content:space-between;align-items:center;background:#fbfcfd;border:1px solid var(--line);border-radius:9px;padding:11px 13px;margin-top:12px;font-size:12px}
+
+  .cardw{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+  .tabs2{display:flex;gap:6px;margin-bottom:14px}
+  .tt{font-size:12px;padding:7px 13px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--sub);font-family:inherit}
+  .tt.on{background:var(--ac-soft);border-color:#fbcfe8;color:var(--ac);font-weight:600}
+
+  .talk{border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px}
+  .talk .no{font-size:10.5px;color:var(--ac);font-weight:700;letter-spacing:.6px}
+  .talk .tt2{font-size:13.5px;font-weight:600;margin:6px 0 6px}
+  .talk .bd{font-size:12.5px;line-height:1.85;color:#2c313a}
+  .talk .bd b{color:var(--ac)}
+
+  .parent{background:#fff7fa;border:1px solid #fbcfe8;border-radius:12px;padding:16px}
+  .parent .who2{font-size:11px;color:var(--ac);margin-bottom:10px}
+  .parent p{font-size:12.5px;line-height:1.9;margin-bottom:8px}
+  .ban{font-size:11px;color:#92400e;background:#fffbeb;border:1px solid #fde5b0;border-radius:8px;padding:9px 11px;line-height:1.75;margin-top:12px}
+  .foot{margin-top:24px;font-size:11px;color:#98a0ae;line-height:1.9;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 返回作品集</a>
+  <header>
+    <h1>AI 作业批改 + 错题讲评（含家长解读）</h1>
+    <div class="sub">批改是入场券，讲评是溢价点，家长解读是留存点。三层卡设计的目的：让他自己想下一步。</div>
+    <div class="who">对标：K12 全线（学习机厂商 / 校端作业平台）</div>
+  </header>
+
+  <div class="cols">
+    <div class="phone">
+      <div class="screen">
+        <div class="sb"><span>9:41</span><span>学生端 · 张××</span></div>
+        <div class="body">
+          <div class="photo" id="photo">
+            <div class="ls n1">x² − 4x + 3 = 0</div>
+            <div class="ls n2">(x − 2)² − 1 = 0</div>
+            <div class="ls n3">(x − 2)² = 1</div>
+            <div class="ls n4">x − 2 = 1</div>
+            <div class="ls n5">x = 3</div>
+            <span class="chk" id="chk4"></span>
+          </div>
+          <div class="score" id="sum" style="display:none"><span>本页 5 题</span><span><b style="color:#15803d">对 3</b>　<b style="color:#b42318">错 2</b></span></div>
+          <button class="btn" id="btn1" style="margin-top:14px">拍照批改</button>
+          <button class="btn ghost" id="btn2" style="margin-top:8px;display:none">生成讲解卡</button>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="cardw">
+        <div class="tabs2">
+          <button class="tt on" id="tabS">学生版 · 讲解卡</button>
+          <button class="tt" id="tabP">家长版 · 解读</button>
+        </div>
+
+        <div id="stu">
+          <div class="talk">
+            <div class="no">① 这题错在哪</div>
+            <div class="tt2">第 3 步开方时，只取了正根</div>
+            <div class="bd">你的配方法全对，(x−2)²=1 也对。问题出在下一步：<b>平方等于 1 的数有两个</b>，你只写了 x−2=1，漏了 x−2=−1。</div>
+          </div>
+          <div class="talk">
+            <div class="no">② 同类题怎么想</div>
+            <div class="tt2">看到「某数的平方等于一个数」，先问一句</div>
+            <div class="bd">先问自己：<b>负数行不行？</b>（−1）×（−1）也是 1。所以这类题永远有两个方向，不是一个。</div>
+          </div>
+          <div class="talk" style="margin-bottom:0">
+            <div class="no">③ 一句话方法</div>
+            <div class="tt2">开方必带 ±，两根都要写</div>
+            <div class="bd">配套动作：写完根之后，<b>代回去验算一次</b>。两步以上才检查，你就不会漏了。</div>
+          </div>
+          <div style="font-size:11px;color:var(--sub);line-height:1.8;margin-top:12px">刻意不给完整解析。给了就抄，抄了就没数据。</div>
+        </div>
+
+        <div id="par" style="display:none">
+          <div class="parent">
+            <div class="who2">张××家长 · 本周数学作业反馈</div>
+            <p><b>这次错在哪一类：</b>不是「错得多」，是集中在<b>一类</b>——开方时漏掉负数根，本周共 4 道。</p>
+            <p><b>您可以怎么帮：</b>让他把这道题讲给您听一遍，不用讲对，讲清楚就行。讲得出来，说明真懂了。</p>
+            <p><b>下一步会练什么：</b>3 道「开方取正负」的辨析题，练完会再做一次同类测。</p>
+            <div class="ban"><b>话术红线（系统内置）：</b>不排名、不比较、不预测。禁用「落后」「再不…就…」「别人家孩子」「中考危险」。<br>生成后不自动推送，需老师或家长本人确认。</div>
+          </div>
+          <div style="font-size:11px;color:var(--sub);line-height:1.8;margin-top:12px">家长真正只想知道三件事：孩子还行吗 / 我能做什么 / 这事有头吗。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">原型说明：批改结果与讲解内容为演示样本。真实系统中对错由符号计算判定，错因在 60 项标签内选择，家长文案走模板 + 禁用词过滤，不经模型自由生成。</div>
+</div>
+
+<script>
+document.getElementById('btn1').onclick=function(){
+  this.disabled=true; this.textContent='识别中…';
+  const ls=[...document.querySelectorAll('.ls')];
+  ls.forEach((el,i)=>setTimeout(()=>el.classList.add('on'), 200+i*260));
+  setTimeout(()=>{
+    const c4=document.getElementById('chk4');
+    c4.textContent='✗'; c4.style.color='#b42318'; c4.style.top='118px';
+    document.getElementById('sum').style.display='flex';
+    document.getElementById('btn2').style.display='block';
+    this.style.display='none';
+  }, 200+ls.length*260+300);
+};
+document.getElementById('btn2').onclick=function(){
+  this.disabled=true; this.textContent='生成中…';
+  setTimeout(()=>{ this.textContent='已生成 · 见右侧'; }, 800);
+};
+document.getElementById('tabS').onclick=function(){
+  this.classList.add('on'); document.getElementById('tabP').classList.remove('on');
+  document.getElementById('stu').style.display='block'; document.getElementById('par').style.display='none';
+};
+document.getElementById('tabP').onclick=function(){
+  this.classList.add('on'); document.getElementById('tabS').classList.remove('on');
+  document.getElementById('stu').style.display='none'; document.getElementById('par').style.display='block';
+};
+</script>
+</body>
+</html>
