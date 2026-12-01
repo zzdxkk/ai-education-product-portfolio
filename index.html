@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 教育产品作品集 · 10 个项目</title>
+<style>
+  :root{
+    --ink:#121417; --sub:#5b6270; --line:#e6e8ec; --bg:#f7f8fa; --card:#ffffff;
+    --brand:#1f4ed8; --brand-soft:#eef2ff;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased;
+    padding:48px 24px 80px;
+  }
+  .wrap{max-width:1080px;margin:0 auto}
+  .topbar{display:flex;align-items:center;gap:10px;margin-bottom:28px;color:var(--sub);font-size:13px}
+  .dot{width:7px;height:7px;border-radius:50%;background:#22a06b}
+  h1{font-size:34px;letter-spacing:-.5px;line-height:1.3}
+  h1 span{color:var(--brand)}
+  .lede{margin-top:14px;color:var(--sub);font-size:15px;line-height:1.8;max-width:720px}
+  .meta{display:flex;flex-wrap:wrap;gap:28px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
+  .meta div{font-size:13px;color:var(--sub)}
+  .meta b{display:block;font-size:20px;color:var(--ink);font-weight:600;margin-bottom:4px;letter-spacing:-.3px}
+
+  .sec-title{display:flex;align-items:baseline;gap:12px;margin:52px 0 18px}
+  .sec-title h2{font-size:17px;font-weight:600}
+  .sec-title em{font-style:normal;font-size:12px;color:var(--sub)}
+
+  .grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+  .box .bt{font-size:12px;font-weight:600;color:var(--brand);letter-spacing:.3px}
+  .box .bl{font-size:14px;font-weight:600;margin:9px 0 8px;line-height:1.6;letter-spacing:-.2px}
+  .box p{font-size:12.5px;color:var(--sub);line-height:1.85}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 18px;
+    display:flex;flex-direction:column;gap:12px;text-decoration:none;color:inherit;
+    transition:border-color .18s, box-shadow .18s, transform .18s;
+  }
+  .card:hover{border-color:#c9d3ea;box-shadow:0 6px 22px rgba(18,20,23,.07);transform:translateY(-2px)}
+  .card .no{font-size:12px;font-weight:600;color:var(--brand);letter-spacing:.5px}
+  .card h3{font-size:18px;font-weight:600;line-height:1.45;letter-spacing:-.2px}
+  .card .who{font-size:12px;color:var(--sub);background:var(--bg);border-radius:6px;padding:5px 8px;display:inline-block;align-self:flex-start}
+  .card p{font-size:13px;color:var(--sub);line-height:1.75;flex:1}
+  .card .metric{font-size:12px;color:#25603f;background:#eefaf2;border-radius:6px;padding:6px 9px;line-height:1.5}
+  .card .foot{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--sub);border-top:1px solid var(--line);padding-top:12px;margin-top:2px}
+  .card .foot .tag{font-weight:600;color:var(--brand)}
+
+  .tier{margin-bottom:10px;font-size:12px;color:var(--sub)}
+  .note{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px;margin-top:20px}
+  .note h4{font-size:14px;margin-bottom:12px}
+  .note li{font-size:13px;color:var(--sub);line-height:1.9;margin-left:18px}
+  footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:#98a0ae;line-height:1.9}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar"><span class="dot"></span> 作品集 · 全部可点开 / 离线可看 · 最后更新 2026-12-01</div>
+
+  <h1>AI 教育产品<span>作品集</span><br>10 个可落地项目</h1>
+  <p class="lede">面向南京 AI+教育方向岗位（K12 能力测评、高校智慧教学、职教产教融合、企业培训）设计的 10 个项目。每个项目含 <b>PRD</b>（问题定义 / 功能边界 / 指标 / 技术边界）、<b>可交互原型</b>（离线可跑）、以及可量化的验收口径。</p>
+
+  <div class="meta">
+    <div><b>10</b>项目</div>
+    <div><b>5</b>类岗位对标</div>
+    <div><b>3</b>个深做（含完整闭环）</div>
+    <div><b>25</b>份交付文档</div>
+    <div><b>12 年</b>高中数学教研底座</div>
+  </div>
+
+  <div class="sec-title"><h2>这套项目共用的底座</h2><em>每个 PRD 里都有这四节，不是装饰</em></div>
+  <div class="grid3">
+    <div class="box">
+      <div class="bt">五段闭环</div>
+      <div class="bl">① 采集 → ② 判断 → ③ 干预 → ④ 验证 → ⑤ 回流</div>
+      <p>每个项目都落在这条链的某一段。脱离闭环的产品，只能是「功能」，不能是「产品」。</p>
+    </div>
+    <div class="box">
+      <div class="bt">AI 边界原则</div>
+      <div class="bl">模型理解表达 · 规则判定计算 · 人守最后一道</div>
+      <p>数学对错交给符号计算；分数不经模型生成；永不让 AI 自动发给家长。这条边界决定能不能进学校。</p>
+    </div>
+    <div class="box">
+      <div class="bt">商业判断</div>
+      <div class="bl">LTV ≈ 3,058 元 · CAC 120–200 元 · 毛利 85%</div>
+      <p>教育 AI 的钱不在 C 端流量，在 B 端的「可验收」与「可贴牌」。所以全部项目优先卖给机构，不投流。</p>
+    </div>
+    <div class="box">
+      <div class="bt">教研底稿</div>
+      <div class="bl">课标 → 教材 → 命题 → 错因 → 教法</div>
+      <p>预算投在「更细的标签」，不是「更强的模型」——模型是租的，标签是自己的。这是别人抄不走的部分。</p>
+    </div>
+  </div>
+
+  <div class="sec-title"><h2>第一梯队 · 做深，作品集主力</h2><em>面试主讲这三个</em></div>
+  <div class="grid">
+    <a class="card" href="02-能力画像与自适应训练/prototype.html">
+      <div class="no">02 / 深做</div>
+      <h3>能力画像 × 自适应训练闭环</h3>
+      <div class="who">对标：严慈文化 · 学习机厂商</div>
+      <p>诊断测 → 12 维能力雷达 → 推训练路径 → 复测出「提升值」。把「能力培养」理念拆成可验收的功能链路。</p>
+      <div class="metric">验收：闭环全流程可演 · 提升值可解释 · 首错定位 ≥85%</div>
+      <div class="foot"><span>PRD + 原型 + 评测集</span><span class="tag">打开原型 →</span></div>
+    </a>
+
+    <a class="card" href="04-教师端备课与学情Agent/prototype.html">
+      <div class="no">04 / 深做</div>
+      <h3>教师端「备课 + 学情」双 Agent</h3>
+      <div class="who">对标：金智教育 · 星网锐捷 · 校本场景</div>
+      <p>课标对齐教案与分层作业、班级学情周报、家长沟通话术。核心指标是备课耗时，不是功能数量。</p>
+      <div class="metric">验收：备课 90min → 25min · 5 位在职教师实测</div>
+      <div class="foot"><span>PRD + 原型 + 可用性测试</span><span class="tag">打开原型 →</span></div>
+    </a>
+
+    <a class="card" href="09-教育大模型评测中台/prototype.html">
+      <div class="no">09 / 深做</div>
+      <h3>教育大模型评测与幻觉治理中台</h3>
+      <div class="who">对标：赛宁信息 · 高级 AI PM 通用要求</div>
+      <p>4 类 eval 集（正确性 / 超纲 / 教学法 / 安全）× 200 条，自动跑批、badcase 归因、模型选型结论。</p>
+      <div class="metric">验收：能当场说清「为什么选这个模型、边界在哪」</div>
+      <div class="foot"><span>PRD + 评测台 + 选型报告</span><span class="tag">打开原型 →</span></div>
+    </a>
+  </div>
+
+  <div class="sec-title"><h2>第二梯队 · 完整 PRD + 半成品原型</h2><em>覆盖题库 / 助教 / 职教 / B 端四条线</em></div>
+  <div class="grid">
+    <a class="card" href="01-数学过程级诊断/prototype.html">
+      <div class="no">01</div>
+      <h3>数学解题「过程级」诊断与错因归因</h3>
+      <div class="who">对标：严慈（能力项 + 错题关联）</div>
+      <p>不给答案，只定位「第一处错在哪个步骤」，三层错因标签，最小补救题。02 的技术内核。</p>
+      <div class="metric">验收：60 项错因标签 · 首错定位准确率 ≥85%</div>
+      <div class="foot"><span>PRD + 原型</span><span class="tag">打开原型 →</span></div>
+    </a>
+
+    <a class="card" href="03-AI出题与题目质检/prototype.html">
+      <div class="no">03</div>
+      <h3>AI 出题 + 题目质检流水线</h3>
+      <div class="who">对标：严慈（智能出题 / 9 万题标注）</div>
+      <p>知识点 × 难度 × 布鲁姆层级生成，双模型交叉校验，四道闸（超纲 / 歧义 / 重复 / 答案错）。</p>
+      <div class="metric">验收：超纲率 &lt;3% · 答案错 &lt;1% · 重复率 &lt;2%</div>
+      <div class="foot"><span>PRD + 质检台原型</span><span class="tag">打开原型 →</span></div>
+    </a>
+
+    <a class="card" href="05-苏格拉底式AI助教/prototype.html">
+      <div class="no">05</div>
+      <h3>课程内嵌「苏格拉底式」AI 助教</h3>
+      <div class="who">对标：金智（AI 助教 Bot）· 岱恩</div>
+      <p>不直接给答案的追问策略、越界拒答、教师后台「未解决问题」看板。含 200 轮对话评测口径。</p>
+      <div class="metric">验收：越界拒答率 100% · 无效追问 &lt;10%</div>
+      <div class="foot"><span>PRD + 对话原型</span><span class="tag">打开原型 →</span></div>
+    </a>
+
+    <a class="card" href="06-智能体实训沙盒/prototype.html">
+      <div class="no">06</div>
+      <h3>高校「智能体开发」实训沙盒 + 自动评分</h3>
+      <div class="who">对标：星网锐捷（智能体开发实训）</div>
+      <p>任务式实训 → 沙盒运行 → rubric 自动评分 → 能力矩阵看板。附院校招投标方案骨架。</p>
+      <div class="metric">验收：6 张任务卡 · 评分与人工一致性 ≥80%</div>
+      <div class="foot"><span>PRD + 平台原型 + 方案书</span><span class="tag">打开原型 →</span></div>
+    </a>
+
+    <a class="card" href="08-企业岗位能力诊断与AI陪练/prototype.html">
+      <div class="no">08</div>
+      <h3>企业「岗位能力差距诊断 + AI 陪练」</h3>
+      <div class="who">对标：岱恩国际（B 端国央企 / 商务外语）</div>
+      <p>岗位能力模型 → 测评 → 差距报告 → 学习路径 → 角色扮演对练评分。To B 高客单场景。</p>
+      <div class="metric">验收：对练评分 4 维度 · 与专家评分相关性 ≥0.7</div>
+      <div class="foot"><span>PRD + 原型</span><span class="tag">打开原型 →</span></div>
+    </a>
+  </div>
+
+  <div class="sec-title"><h2>第三梯队 · 方案包 + 关键页 Demo</h2><em>证明非代码能力：方案书、投标支撑、合规</em></div>
+  <div class="grid">
+    <a class="card" href="07-具身端侧实训课程包/prototype.html">
+      <div class="no">07</div>
+      <h3>具身 / 端侧 AI 实训课程包</h3>
+      <div class="who">对标：星网锐捷（具身智能实训 / 端侧硬件配套）</div>
+      <p>不碰硬件：仿真环境 + 课程包（实验手册 / 代码 / 评测点）+ 实训室建设方案书。</p>
+      <div class="metric">验收：3 个可跑实验 · 一份可投标的建设方案</div>
+      <div class="foot"><span>方案书 + 课程包原型</span><span class="tag">打开原型 →</span></div>
+    </a>
+
+    <a class="card" href="10-AI作业批改与错题讲评/prototype.html">
+      <div class="no">10</div>
+      <h3>AI 作业批改 + 错题讲评（含家长解读）</h3>
+      <div class="who">对标：K12 全线 · 学习机</div>
+      <p>手写 OCR 批改 → 错题本 → 讲解卡 / 短视频脚本 → 家长版解读（去焦虑话术 + 合规清单）。</p>
+      <div class="metric">验收：批改准确率 ≥92% · 家长文案合规 0 风险</div>
+      <div class="foot"><span>PRD + 原型 + 合规清单</span><span class="tag">打开原型 →</span></div>
+    </a>
+  </div>
+
+  <div class="note">
+    <h4>关于这套作品集怎么用</h4>
+    <ul>
+      <li>每份 PRD 都按同一结构写：问题 → 用户与场景 → 方案与边界 → 关键指标 → 技术边界（AI 用在哪 / 不用在哪）→ 风险与合规。</li>
+      <li>每个原型都是单文件 HTML，双击即开，不依赖网络与外部库，Mac / Windows 表现一致，可直接投屏演示。</li>
+      <li>面试讲法见根目录 <b>00-面试讲法.md</b>：按「先解决什么、砍了什么、为什么砍」讲，不念功能列表。</li>
+    </ul>
+  </div>
+
+  <footer>
+    本作品集为产品设计产出（PRD / 原型 / 评测口径），非生产级系统；原型内数据为演示用样本。<br>
+    涉及未成年人信息、生成内容审核的部分，均按最小必要与人工复核原则设计。
+  </footer>
+</div>
+</body>
+</html>
