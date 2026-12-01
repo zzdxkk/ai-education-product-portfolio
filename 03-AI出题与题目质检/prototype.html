@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 出题质检台 · 原型</title>
+<style>
+  :root{--ink:#121417;--sub:#5b6270;--line:#e6e8ec;--bg:#f6f7f9;--card:#fff;--ac:#0e7490;--ac-soft:#ecfeff;--ok:#16a34a;--warn:#d97706;--bad:#dc2626}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;padding:30px 20px 60px}
+  .wrap{max-width:960px;margin:0 auto}
+  .back{font-size:12px;color:var(--sub);text-decoration:none}
+  header{margin:14px 0 18px}
+  h1{font-size:23px;letter-spacing:-.4px}
+  .sub{font-size:13px;color:var(--sub);margin-top:8px;line-height:1.75}
+  .who{display:inline-block;margin-top:10px;font-size:11px;color:var(--sub);background:#fff;border:1px solid var(--line);padding:4px 8px;border-radius:6px}
+
+  .param{background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px 18px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--sub);margin-bottom:16px}
+  .param b{color:var(--ink);font-weight:600}
+  .chip{font-size:11px;background:var(--ac-soft);color:var(--ac);border-radius:5px;padding:3px 8px}
+
+  .cols{display:grid;grid-template-columns:1fr 340px;gap:16px;align-items:start}
+  @media(max-width:860px){.cols{grid-template-columns:1fr}}
+
+  .list{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden}
+  .lh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);font-size:12px;color:var(--sub)}
+  .item{padding:15px 18px;border-bottom:1px solid #f3f4f7;cursor:pointer;transition:.15s}
+  .item:last-child{border-bottom:0}
+  .item:hover{background:#fafbfc}
+  .item.on{background:#f0fdff;box-shadow:inset 3px 0 0 var(--ac)}
+  .item .top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+  .item .tx{font-size:13px;line-height:1.75;flex:1}
+  .item .st{flex:0 0 auto;font-size:10.5px;border-radius:5px;padding:2px 7px;white-space:nowrap}
+  .st.pass{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0}
+  .st.fail{background:#fef2f2;color:#b42318;border:1px solid #fecaca}
+  .item .mt{font-size:11px;color:var(--sub);margin-top:7px;display:flex;gap:10px;flex-wrap:wrap}
+
+  .detail{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px;position:sticky;top:20px}
+  .detail h3{font-size:13px;margin-bottom:4px}
+  .detail .qs{font-size:11.5px;color:var(--sub);line-height:1.7;margin-bottom:14px}
+  .gate{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #f3f4f7}
+  .gate:last-of-type{border-bottom:0}
+  .gico{flex:0 0 22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700}
+  .gico.ok{background:#f0fdf4;color:#16a34a}
+  .gico.bad{background:#fef2f2;color:#dc2626}
+  .gico.skip{background:#f1f3f6;color:#98a0ae}
+  .gico.wait{background:#fffbeb;color:#d97706}
+  .gate .g{flex:1}
+  .gate .gn{font-size:12.5px;font-weight:600}
+  .gate .gr{font-size:11.5px;color:var(--sub);line-height:1.7;margin-top:4px}
+  .gate .gr b{color:var(--bad)}
+  .tags{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+  .tags .lb{font-size:11px;color:var(--sub);margin-bottom:8px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .tag{font-size:10.5px;border:1px solid var(--line);border-radius:5px;padding:3px 7px;color:#2c313a;background:#fbfcfd}
+  .tag.auto{border-color:#bae6fd;color:#0e7490;background:#f0f9ff}
+  .acts{display:flex;gap:8px;margin-top:16px}
+  .btn{flex:1;border:0;border-radius:8px;padding:9px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;background:var(--ac);color:#fff}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line);font-weight:500}
+  .btn:disabled{opacity:.5;cursor:not-allowed}
+  .foot{margin-top:24px;font-size:11px;color:#98a0ae;line-height:1.9;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← 返回作品集</a>
+  <header>
+    <h1>AI 出题 + 题目质检流水线</h1>
+    <div class="sub">生成不难，难的是生成一道不会让学生学到错东西的题。产品价值全在四道闸上。</div>
+    <div class="who">对标：严慈文化（智能出题 / 9 万题能力项标注体系）</div>
+  </header>
+
+  <div class="param">
+    <span>生成条件：</span><b>二次函数图象与性质</b><span>·</span><b>难度 3/5</b><span>·</span><b>选择题</b><span>·</span><span class="chip">布鲁姆：应用</span>
+    <span style="margin-left:auto">批次 #20261201-A · 生成 8 道 · 通过 5 道（62%）</span>
+  </div>
+
+  <div class="cols">
+    <div class="list">
+      <div class="lh"><span>待审队列 · 点击查看每道题被哪一闸拦下</span><span>4 / 8</span></div>
+      <div id="items"></div>
+    </div>
+
+    <div class="detail" id="detail">
+      <h3 id="dtitle">选择左侧任一题目</h3>
+      <div class="qs" id="dqs">质检链路：G1 结构 → G2 学段 → G3 质量 → G4 去重</div>
+      <div id="gates"></div>
+      <div class="tags" id="tagbox" style="display:none">
+        <div class="lb">入库自动打标（四类标签）</div>
+        <div class="chips" id="tagchips"></div>
+      </div>
+      <div class="acts">
+        <button class="btn" id="passBtn" disabled>通过入库</button>
+        <button class="btn ghost" id="rejBtn" disabled>打回重生成</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot">原型说明：题目为演示样本。真实系统中 G1 由符号求解器执行、G2 走白名单映射、G3 含双模型解法差异检测、G4 为向量 + 结构指纹双命中判重。</div>
+</div>
+
+<script>
+const DATA=[
+ {
+  t:'若二次函数 y = x² − 4x + 3 的图象经过点 (0, m)，则 m 的值为：',
+  o:'A. 1　B. 3　C. −3　D. 4',
+  st:'pass', gates:[
+   {n:'G1 结构闸',ok:1,r:'可解性通过（求解器 0.02s）；参数完整；m=3 为整数，数值合理。'},
+   {n:'G2 学段闸',ok:1,r:'知识点「二次函数图象」在校内；方法「代入求值」已学；术语无超纲。'},
+   {n:'G3 质量闸',ok:1,r:'答案唯一（m=3）；四选项互斥；双模型解法一致，无歧义。'},
+   {n:'G4 去重闸',ok:1,r:'最高相似度 0.71（阈值 0.92），结构指纹不同，非重复题。'}
+  ],
+  tags:[['知识点','二次函数·图象与 y 轴交点',1],['能力项','概念理解',1],['难度','2/5',0],['布鲁姆','理解',1],['来源','AI 生成 · 已抽检',0]]
+ },
+ {
+  t:'已知二次函数 y = ax² + bx + c，若其导函数在 x = 1 处为零且 a > 0，则其顶点坐标为：',
+  o:'A. (1, c)　B. (1, c − a)　C. (−1, c)　D. 无法确定',
+  st:'fail', gates:[
+   {n:'G1 结构闸',ok:1,r:'可解性通过；参数完整。'},
+   {n:'G2 学段闸',ok:0,r:'<b>命中超纲：</b>「导函数」不在本章及以前的方法白名单内（初中未学导数）。拦截。'},
+   {n:'G3 质量闸',ok:2,r:'未执行（前闸已拦）。'},
+   {n:'G4 去重闸',ok:2,r:'未执行（前闸已拦）。'}
+  ],
+  tags:[['拦截原因','L2 超纲 · 方法白名单未命中',1]]
+ },
+ {
+  t:'二次函数 y = x² − 2x + 3 在区间 [0, 3] 上的最小值是：',
+  o:'A. 2　B. 3　C. 6　D. 1',
+  st:'fail', gates:[
+   {n:'G1 结构闸',ok:1,r:'可解性通过；端点与顶点均可求。'},
+   {n:'G2 学段闸',ok:1,r:'知识点、方法（配方 / 端点比较）均在白名单。'},
+   {n:'G3 质量闸',ok:0,r:'<b>命中歧义：</b>模型甲按「闭区间」解得最小值 2（顶点）；模型乙把「在区间上」理解为「图象经过区间」，得最小值 1（端点）。两种读法都成立 → 题干表述有歧义。'},
+   {n:'G4 去重闸',ok:2,r:'未执行（前闸已拦）。'}
+  ],
+  tags:[['拦截原因','G3 歧义 · 表述有第二种读法',1]]
+ },
+ {
+  t:'某班有 x 名学生，若每人植树 (x − 8) 棵，全班共植树 20 棵，求该班人数。',
+  o:'A. 10　B. 4　C. 12　D. 无解',
+  st:'fail', gates:[
+   {n:'G1 结构闸',ok:0,r:'<b>命中不可解：</b>方程 x(x−8)=20 的根为 10 与 −2；−2 不符合「人数」的取值域，唯一正整数解为 10，但选项 B 的 4 会使棵数为负。<b>真正的拦截点是数值域冲突：</b>题干缺少「每人植树棵数为正」的约束，题面不自洽。'},
+   {n:'G2 学段闸',ok:2,r:'未执行（前闸已拦）。'},
+   {n:'G3 质量闸',ok:2,r:'未执行（前闸已拦）。'},
+   {n:'G4 去重闸',ok:2,r:'未执行（前闸已拦）。'}
+  ],
+  tags:[['拦截原因','G1 结构 · 题面不自洽',1]]
+ }
+];
+
+const items=document.getElementById('items');
+DATA.forEach((d,i)=>{
+  const el=document.createElement('div'); el.className='item';
+  el.innerHTML=`<div class="top"><div class="tx">${d.t}<div class="mt"><span>${d.o}</span></div></div>
+    <span class="st ${d.st}">${d.st==='pass'?'四闸通过':'已被拦截'}</span></div>`;
+  el.onclick=()=>select(i,el);
+  items.appendChild(el);
+});
+
+function select(i,el){
+  document.querySelectorAll('.item').forEach(x=>x.classList.remove('on'));
+  el.classList.add('on');
+  const d=DATA[i];
+  document.getElementById('dtitle').textContent = d.st==='pass'?'四闸全部通过 · 可入库':'质检拦截 · 定位到具体闸门';
+  document.getElementById('dqs').textContent = d.t+'　'+d.o;
+  const g=document.getElementById('gates'); g.innerHTML='';
+  d.gates.forEach((x,k)=>{
+    const icon = x.ok===1?'✓':(x.ok===0?'✗':'·');
+    const cls = x.ok===1?'ok':(x.ok===0?'bad':'skip');
+    const row=document.createElement('div'); row.className='gate';
+    row.innerHTML=`<div class="gico ${cls}">${icon}</div><div class="g"><div class="gn">${x.n}</div><div class="gr">${x.r}</div></div>`;
+    g.appendChild(row);
+    secondRow(row,k);
+  });
+  const tb=document.getElementById('tagbox');
+  if(d.tags){ tb.style.display='block';
+    document.getElementById('tagchips').innerHTML=d.tags.map(t=>`<span class="tag ${t[2]?'auto':''}">${t[0]}：${t[1]}</span>`).join('');
+  } else tb.style.display='none';
+  const pass=document.getElementById('passBtn'), rej=document.getElementById('rejBtn');
+  pass.disabled = d.st!=='pass'; rej.disabled = d.st==='pass';
+}
+
+function secondRow(row,k){
+  row.style.opacity='0'; row.style.transform='translateY(4px)'; row.style.transition='.22s';
+  setTimeout(()=>{row.style.opacity='1';row.style.transform='none';}, 80*k+60);
+}
+
+document.getElementById('passBtn').onclick=function(){ this.textContent='已入库 ✓'; this.disabled=true; };
+document.getElementById('rejBtn').onclick=function(){ this.textContent='已打回 ✓'; this.disabled=true; };
+
+select(0, items.children[0]);
+</script>
+</body>
+</html>
